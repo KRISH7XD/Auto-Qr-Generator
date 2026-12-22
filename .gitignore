@@ -2,6 +2,7 @@
 .streamlit/secrets.toml
 !.streamlit/secrets.example.toml
 .venv/
+.vercel/
 __pycache__/
 .pytest_cache/
 *.py[cod]

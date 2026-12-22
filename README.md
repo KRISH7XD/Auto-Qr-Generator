@@ -61,6 +61,14 @@ A download is counted when a recipient session first starts receiving file bytes
 3. Push the project root to GitHub. On Streamlit Community Cloud, create an app using `app.py`, select Python 3.12, and paste the values from `.streamlit/secrets.example.toml` in **Advanced settings → Secrets**. Use the public HTTPS FastAPI origin for `SHARE_API_URL`. Keep the backend service key out of Streamlit Cloud and Git. [Community Cloud deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 4. Set the Supabase Auth Site URL to the deployed Streamlit URL. Create a test account, verify it if required, then upload and download a test file. Non-expiring file links continue to work across server restarts while the backend origin, storage object, and metadata remain available.
 
+## Deploy to Vercel
+
+Import the repository in Vercel using the FastAPI preset and the repository root. `server.py` mounts Streamlit as an ASGI app. No build command or output directory override is needed. For local verification of the combined entry point, run `uvicorn server:app --port 8501 --no-access-log`. [Vercel FastAPI deployment](https://vercel.com/docs/frameworks/backend/fastapi), [Streamlit ASGI integration](https://docs.streamlit.io/develop/concepts/architecture/asgi-and-fastapi)
+
+Link sharing runs without environment variables. To enable file sharing, apply the Supabase migration and add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` as Vercel environment variables. Set the Supabase Auth Site URL to the production Vercel origin. The server uses the Vercel production domain for file links by default. Set `PUBLIC_SHARE_BASE_URL` to your public HTTPS origin if you want to use a custom domain. Make sure recipients can visit the production deployment without Vercel authentication.
+
+Vercel's standard request limit caps uploads at 4 MiB in the app. With Vercel's large-body beta enabled, the app caps them at 19 MiB. `MAX_UPLOAD_MIB` can lower either limit. Streamlit sessions use an in-memory WebSocket and can reset when a Vercel Function reaches its duration limit. [Vercel request limits](https://vercel.com/docs/functions/limitations#request-body-size), [Vercel WebSockets](https://vercel.com/docs/functions/websockets)
+
 ## API and data flow
 
 | Route | Purpose |
