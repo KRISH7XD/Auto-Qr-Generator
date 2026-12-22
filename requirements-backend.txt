@@ -1,0 +1,8 @@
+fastapi>=0.136,<1
+httpx>=0.28.1,<1
+pydantic>=2.9,<3
+uvicorn>=0.40,<1
+argon2-cffi>=25.1,<26
+python-dotenv>=1.2.2,<2
+Pillow>=12.2,<13
+olefile>=0.47,<1

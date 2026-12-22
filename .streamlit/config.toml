@@ -1,0 +1,20 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 50
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#205747"
+backgroundColor = "#FAFBF8"
+secondaryBackgroundColor = "#EDF2EC"
+textColor = "#162821"
+font = "sans serif"
+baseRadius = "0.7rem"
+borderColor = "#D8E2D9"
+showWidgetBorder = true

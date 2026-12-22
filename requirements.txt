@@ -1,0 +1,6 @@
+streamlit>=1.55,<2
+qrcode>=8.2,<9
+reportlab>=4.4.10,<5
+zxing-cpp>=2.3,<4
+idna>=3.11,<4
+-r requirements-backend.txt

@@ -1,0 +1,21 @@
+project_id = "qr-share"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+
+[db]
+major_version = 17
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:8501"
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false

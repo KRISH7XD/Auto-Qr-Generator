@@ -1,0 +1,12 @@
+.env
+.streamlit/secrets.toml
+!.streamlit/secrets.example.toml
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.coverage
+playwright-report/
+test-results/
+supabase/.temp/
+supabase/.branches/
